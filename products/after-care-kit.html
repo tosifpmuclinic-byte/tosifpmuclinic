@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>After Care Kit - Tosif Clinic</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>body{font-family:Poppins,Arial;background:hsl(0, 0%, 100%);color:#000000;padding:2rem} .card{background:#ffffff;border:1px solid rgba(255,255,255,0.03);padding:2rem;border-radius:12px} a.back{color:#ffd54a}</style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="/index.html">← Back to Home</a>
+    <h1 class="mt-3">After Care Kit</h1>
+    <div class="card mt-3">
+      <p>Your treatment doesn’t end when you leave the clinic—healing and results continue at home. An after care kit is designed to protect, soothe, and support your skin during this important phase. We understand how sensitive skin can feel after procedures, which is why our after care kits include carefully selected products to calm irritation, maintain hydration, and speed up recovery. Each kit is personalized after analyzing your skin and treatment needs, helping you achieve the best possible results safely and comfortably. Because proper after care isn’t optional—it’s essential. With the right guidance and products, your skin heals better, stays healthier, and reflects the care it received at every step.</p>
+      <p class="gold display-6">Starting from ₹1500</p>
+      <button type="button" class="btn btn-warning mt-2" data-bs-toggle="modal" data-bs-target="#buyModal">Consult & Order</button>
+    </div>
+      <div class="card mt-3">
+      <p>
+✓ Every skin is unique and deserves personalized care. At our clinic, we carefully analyze your skin type and concerns in detail before recommending any product. This allows us to provide the most suitable, effective, and safe solutions for your skin. Because true results come from understanding your skin first, not guessing.
+      </p>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="buyModal" tabindex="-1" aria-labelledby="buyModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="buyModalLabel">Purchase After Care Kit</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="purchaseForm">
+              <div class="mb-3">
+                <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="fullName" required>
+              </div>
+              <div class="mb-3">
+                <label for="address" class="form-label">Address <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="address" rows="3" required></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="treatmentType" class="form-label">Treatment Type <span class="text-danger">*</span></label>
+                <select class="form-select" id="treatmentType" required>
+  <option value="">Select Treatment Type</option>
+
+  <option value="eyebrow-pmu">Eyebrow PMU</option>
+  <option value="acne-scars-marks">Acne Scars / Marks</option>
+  <option value="open-pores-treatment">Open Pores Treatment</option>
+  <option value="mole-wart-removal">Mole / Wart Removal</option>
+  <option value="dark-lips-lightening">Dark Lips Lightening</option>
+  <option value="dull-skin-glow-facial">Dull Skin Glow Facial</option>
+  <option value="earlobe-repair">Earlobe Repair</option>
+  <option value="hyperpigmentation-melasma">Hyperpigmentation / Melasma Treatment</option>
+  <option value="dark-circle-reduction">Dark Circle Reduction</option>
+  <option value="dark-underarms-lightening">Dark Underarms Lightening</option>
+  <option value="skin-rejuvenation">Skin Rejuvenation</option>
+  <option value="uneven-skin-tone">Uneven Skin Tone Treatment</option>
+  <option value="hydra-facial">Hydra Facial</option>
+  <option value="carbon-facial-laser">Carbon Facial with Laser</option>
+  <option value="laser-hair-reduction">Laser Hair Reduction</option>
+  <option value="bb-glow-treatment">BB Glow Treatment</option>
+  <option value="korean-glass-treatment">Korean Glass Treatment</option>
+  <option value="antiaging-treatment">Anti-aging Treatment</option>
+  <option value="prp-gfc">PRP / GFC</option>
+  <option value="tattoo-removal">Tattoo Removal</option>
+
+</select>
+              </div>
+              <div class="mb-3">
+                <label for="skinProblem" class="form-label">Skin Problem <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="skinProblem" rows="3" required></textarea>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary" id="submitBtn">Submit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('submitBtn').addEventListener('click', function() {
+      const form = document.getElementById('purchaseForm');
+      if (form.checkValidity()) {
+        const name = document.getElementById('fullName').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const treatmentType = document.getElementById('treatmentType').value;
+        const skinProblem = document.getElementById('skinProblem').value.trim();
+
+        const message = `Hello, I want to buy After Care Kit.
+Name: ${name}
+Address: ${address}
+Treatment Type: ${treatmentType}
+Skin Problem: ${skinProblem}`;
+
+        const encodedMessage = encodeURIComponent(message);
+        const whatsappUrl = `https://wa.me/918539956077?text=${encodedMessage}`;
+
+        window.open(whatsappUrl, '_blank');
+      } else {
+        form.reportValidity();
+      }
+    });
+  </script>
+</body>
+</html>

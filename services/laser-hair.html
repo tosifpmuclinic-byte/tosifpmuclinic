@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Laser Hair Reduction - Tosif Clinic</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:Poppins,Arial;background:#fff;color:#000;padding:2rem}
+    .card{background:#fff;border:1px solid rgba(0,0,0,0.05);padding:2rem;border-radius:12px}
+    a.back{color:#ffd54a}
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a class="back" href="/index.html">← Back to Home</a>
+  <h1 class="mt-3">Laser Hair Reduction</h1>
+
+  <div class="card mt-3">
+    <p>
+      Unwanted hair can feel like a constant battle—shaving, waxing, threading, and still never feeling truly free. 
+      We understand how it can affect your confidence, your routine, even the clothes you choose. 
+      Laser Hair Reduction offers a gentler, long-lasting solution that helps you step into your day with ease and comfort. 
+      With every session, hair growth becomes finer and slower, giving your skin a smoother, softer feel that lasts. 
+      At our clinic, we focus on safe, effective treatments tailored to your skin and hair type, 
+      so you can enjoy confidence without the constant upkeep. Smooth skin isn’t just a look—it’s a lifestyle.
+    </p>
+
+    <button class="btn btn-warning mt-2" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+      Book Appointment
+    </button>
+  </div>
+</div>
+
+<!-- Appointment Modal -->
+<div class="modal fade" id="appointmentModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Book Appointment – Laser Hair Reduction</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="appointmentForm">
+
+          <div class="mb-3">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-control" id="fullName" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Address *</label>
+            <textarea class="form-control" id="address" rows="3" required></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Skin Type *</label>
+            <select class="form-select" id="skinType" required>
+              <option value="">Select Skin Type</option>
+              <option>Normal</option>
+              <option>Dry</option>
+              <option>Oily</option>
+              <option>Combination</option>
+              <option>Sensitive</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Skin Problem *</label>
+            <textarea class="form-control" id="skinProblem" rows="3"
+              placeholder="Hair growth, irritation, pigmentation, etc..." required></textarea>
+          </div>
+
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary" id="submitAppointment">Submit</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  document.getElementById('submitAppointment').addEventListener('click', function () {
+    const form = document.getElementById('appointmentForm');
+
+    if (form.checkValidity()) {
+      const name = document.getElementById('fullName').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const skinType = document.getElementById('skinType').value;
+      const skinProblem = document.getElementById('skinProblem').value.trim();
+
+      const message =
+`Hello Tosif Aesthetic & pmu Clinic,
+I would like to book an appointment for Laser Hair Reduction.
+
+Name: ${name}
+Address: ${address}
+Skin Type: ${skinType}
+Skin Problem: ${skinProblem}`;
+
+      window.open(
+        `https://wa.me/918539956077?text=${encodeURIComponent(message)}`,
+        '_blank'
+      );
+    } else {
+      form.reportValidity();
+    }
+  });
+</script>
+
+</body>
+</html>
